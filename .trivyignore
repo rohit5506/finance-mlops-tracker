@@ -8,3 +8,6 @@ CVE-2026-24049
 
 # jaraco.context — transitive build dependency from setuptools
 CVE-2026-23949
+
+# libzstd1 — OS-level CVE in python:3.11-slim base image
+CVE-2026-124851
