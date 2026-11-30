@@ -1,0 +1,7 @@
+# Starlette CVEs — no fix available within FastAPI's starlette<1.0 pin
+# Track: https://github.com/encode/starlette/security
+CVE-2026-48818
+CVE-2026-54283
+
+# wheel — only present in build stage, not in runtime
+CVE-2026-24049
