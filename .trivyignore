@@ -5,3 +5,6 @@ CVE-2026-54283
 
 # wheel — only present in build stage, not in runtime
 CVE-2026-24049
+
+# jaraco.context — transitive build dependency from setuptools
+CVE-2026-23949
