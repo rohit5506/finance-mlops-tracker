@@ -160,9 +160,14 @@ finance-mlops-tracker/
 
 ---
 
-## Screenshots
+## Screenshots & Interactive Guides
 
-- [Streamlit Dashboard UI](docs/images/ui.png)
-- [MLflow Model Registry (@champion)](docs/images/mlflow.png)
-- [Grafana Prometheus Explore](docs/images/grafana.png)
-- [Prefect 3.x Flow Run Timeline](docs/images/prefect.png)
+- **Beginner's Visual & Animated Architecture Guide**: [`docs/architecture-guide.html`](docs/architecture-guide.html)
+- **AI Learning, Drift & Hot-Reload Animation**: [`docs/ml-lifecycle-animation.html`](docs/ml-lifecycle-animation.html)
+
+### System Snapshots
+
+![Streamlit Dashboard UI](docs/images/ui.png)
+![MLflow Model Registry (@champion)](docs/images/mlflow.png)
+![Grafana Prometheus Explore](docs/images/grafana.png)
+![Prefect 3.x Flow Run Timeline](docs/images/prefect.png)

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How the AI Learns & Self-Updates — Animated Walkthrough</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #172033;
+      --border: #2a3952;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px 20px;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    h1 { color: var(--accent); margin-bottom: 6px; text-align: center; }
+    .subtitle { color: var(--muted); text-align: center; margin-bottom: 28px; }
+    .controls { display: flex; justify-content: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+    button {
+      background: var(--accent);
+      color: #0b1120;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .timeline { display: grid; gap: 14px; }
+    .step {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 16px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      opacity: 0.45;
+      transform: translateX(-6px);
+      transition: all 0.4s ease;
+    }
+    .step.active {
+      opacity: 1;
+      transform: translateX(0);
+      border-color: var(--green);
+      box-shadow: 0 0 24px rgba(52, 211, 153, 0.2);
+    }
+    .step.done { opacity: 0.9; border-color: var(--accent); transform: translateX(0); }
+    .num {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+    .step h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .step p { color: var(--muted); font-size: 0.93rem; }
+    .pill {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--amber);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>How the AI Learns, Checks Drift & Hot-Reloads</h1>
+    <p class="subtitle">A 6-step animated tour of the MLOps feedback loop in <code>finance-mlops-tracker</code></p>
+
+    <div class="controls">
+      <button onclick="play()">▶ Play Step-by-Step Animation</button>
+      <button class="secondary" onclick="resetSteps()">↺ Reset</button>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+  </div>
+
+  <script>
+    const steps = [
+      {
+        icon: "🗄️",
+        title: "Step 1: Collect Real Human-Verified Labels (PostgreSQL)",
+        desc: "Whenever a user picks a category themselves, PostgreSQL saves it with is_ml_predicted = FALSE. Prefect exports only those trusted rows so the AI never trains on its own mistakes.",
+        tag: "File: ml_service/ct_pipeline.py → export_fresh_data()"
+      },
+      {
+        icon: "📦",
+        title: "Step 2: Version the Snapshot (DVC)",
+        desc: "Instead of pushing large CSVs to Git, DVC saves the dataset in .dvc_remote and commits a tiny transactions.csv.dvc fingerprint file.",
+        tag: "File: ml_service/data/transactions.csv.dvc"
+      },
+      {
+        icon: "🔍",
+        title: "Step 3: Check for Data Drift (Evidently AI)",
+        desc: "Evidently compares today's transaction amounts & categories against the original training data and writes an interactive HTML report.",
+        tag: "File: ml_service/reports/drift_report.html"
+      },
+      {
+        icon: "🧠",
+        title: "Step 4: Train a Challenger Model (scikit-learn)",
+        desc: "If drift is detected (or force_retrain=True), TF-IDF turns words like 'Zomato' into numbers and Logistic Regression learns which category fits best.",
+        tag: "File: ml_service/ct_pipeline.py → train_challenger()"
+      },
+      {
+        icon: "🏆",
+        title: "Step 5: Champion vs. Challenger Gate (MLflow)",
+        desc: "MLflow checks if the new Challenger's f1_weighted score beats the current @champion. If not, the old champion stays safe!",
+        tag: "Registry: models:/expense-categorizer@champion"
+      },
+      {
+        icon: "⚡",
+        title: "Step 6: Zero-Downtime Hot-Reload (FastAPI)",
+        desc: "When a new model wins, Prefect calls POST /reload on ml_service (:8001). The API swaps the model in memory without restarting or dropping requests.",
+        tag: "Endpoint: POST http://ml_service:8001/reload"
+      }
+    ];
+
+    const container = document.getElementById("timeline");
+    container.innerHTML = steps.map((s, i) => `
+      <div class="step" id="s-${i}">
+        <div class="num">${s.icon}</div>
+        <div>
+          <h3>${s.title}</h3>
+          <p>${s.desc}</p>
+          <span class="pill">${s.tag}</span>
+        </div>
+      </div>
+    `).join("");
+
+    let timer = null;
+    function resetSteps() {
+      if (timer) clearInterval(timer);
+      document.querySelectorAll(".step").forEach(el => el.classList.remove("active", "done"));
+    }
+    function play() {
+      resetSteps();
+      let i = 0;
+      function advance() {
+        if (i > 0) {
+          const prev = document.getElementById(`s-${i - 1}`);
+          prev.classList.remove("active");
+          prev.classList.add("done");
+        }
+        if (i >= steps.length) {
+          clearInterval(timer);
+          return;
+        }
+        document.getElementById(`s-${i}`).classList.add("active");
+        i++;
+      }
+      advance();
+      timer = setInterval(advance, 1900);
+    }
+  </script>
+</body>
+</html>
