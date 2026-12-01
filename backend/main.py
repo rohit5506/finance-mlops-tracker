@@ -4,11 +4,15 @@ import os
 from typing import Optional
 
 from fastapi import FastAPI, HTTPException, Query
+import httpx
+from prometheus_fastapi_instrumentator import Instrumentator
 import psycopg2
 from psycopg2.extras import RealDictCursor
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="Finance MLOps Tracker API", version="0.1.0")
+Instrumentator().instrument(app).expose(app)
+ML_SERVICE_URL = os.getenv("ML_SERVICE_URL", "http://ml_service:8001").rstrip("/")
 
 
 def get_db_params() -> dict:
@@ -40,11 +44,28 @@ def get_db_cursor(commit: bool = False):
 
 class TransactionCreate(BaseModel):
     user_id: int = Field(default=1, ge=1)
-    category_id: int = Field(..., ge=1)
+    category_id: Optional[int] = Field(default=None, ge=1)
     amount: float = Field(..., gt=0)
     description: str = Field(..., min_length=1, max_length=255)
     transaction_date: date
     is_ml_predicted: bool = False
+
+
+def predict_category_from_ml(description: str) -> int:
+    """Call ml_service /predict to infer category_id from transaction description."""
+    try:
+        resp = httpx.post(
+            f"{ML_SERVICE_URL}/predict",
+            json={"description": description},
+            timeout=5.0,
+        )
+        resp.raise_for_status()
+        return int(resp.json()["category_id"])
+    except (httpx.HTTPError, KeyError, ValueError) as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=f"ML categorization service unavailable: {exc}",
+        )
 
 
 @app.get("/health")
@@ -104,7 +125,15 @@ def list_transactions(
 
 @app.post("/transactions", status_code=201)
 def create_transaction(payload: TransactionCreate):
-    """Insert a new transaction and return the created record."""
+    """Insert a new transaction, auto-predicting category_id via ML if omitted."""
+    description = payload.description.strip()
+    category_id = payload.category_id
+    is_ml_predicted = payload.is_ml_predicted
+
+    if category_id is None:
+        category_id = predict_category_from_ml(description)
+        is_ml_predicted = True
+
     query = """
         INSERT INTO transactions (
             user_id, category_id, amount, description, transaction_date, is_ml_predicted
@@ -126,11 +155,11 @@ def create_transaction(payload: TransactionCreate):
                 query,
                 (
                     payload.user_id,
-                    payload.category_id,
+                    category_id,
                     payload.amount,
-                    payload.description.strip(),
+                    description,
                     payload.transaction_date,
-                    payload.is_ml_predicted,
+                    is_ml_predicted,
                 ),
             )
             return cur.fetchone()

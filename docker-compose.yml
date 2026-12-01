@@ -49,9 +49,42 @@ services:
     restart: unless-stopped
     env_file:
       - .env
+    environment:
+      ML_SERVICE_URL: http://ml_service:8001
     depends_on:
       postgres:
         condition: service_healthy
+    networks:
+      - finance_net
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:latest
+    container_name: finance_mlflow
+    restart: unless-stopped
+    ports:
+      - "5001:5000"
+    volumes:
+      - mlflow_data:/mlflow
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+      --serve-artifacts
+      --allowed-hosts "*"
+    networks:
+      - finance_net
+
+  ml_service:
+    build:
+      context: ./ml_service
+    container_name: finance_ml_service
+    restart: unless-stopped
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    depends_on:
+      - mlflow
     networks:
       - finance_net
 
@@ -81,9 +114,55 @@ services:
     networks:
       - finance_net
 
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: finance_prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - backend
+      - ml_service
+    networks:
+      - finance_net
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: finance_grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - finance_net
+
+  prefect-server:
+    image: prefecthq/prefect:3-latest
+    container_name: finance_prefect
+    restart: unless-stopped
+    command: prefect server start --host 0.0.0.0
+    ports:
+      - "4200:4200"
+    volumes:
+      - prefect_data:/root/.prefect
+    networks:
+      - finance_net
+
 volumes:
   postgres_data:
   pgadmin_data:
+  mlflow_data:
+  grafana_data:
+  prefect_data:
 
 networks:
   finance_net:

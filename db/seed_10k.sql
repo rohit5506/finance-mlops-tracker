@@ -16,5 +16,5 @@ SELECT
     (random() < 0.7) AS is_ml_predicted
 FROM generate_series(1, 10000) AS gs
 CROSS JOIN LATERAL (
-    SELECT (1 + floor(random() * 5)::int) AS cat_id
+    SELECT (1 + ((gs - 1 + floor(random() * 5)::int) % 5)) AS cat_id
 ) AS c;

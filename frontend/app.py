@@ -26,6 +26,7 @@ except requests.RequestException as exc:
     st.stop()
 
 category_options = {c["name"]: c["id"] for c in categories}
+AUTO_DETECT_LABEL = "Auto-detect (ML)"
 
 # Sidebar: Add New Transaction form
 with st.sidebar:
@@ -33,7 +34,10 @@ with st.sidebar:
     with st.form("add_transaction_form", clear_on_submit=True):
         description = st.text_input("Description", placeholder="e.g. Trader Joe's groceries")
         amount = st.number_input("Amount ($)", min_value=0.01, value=25.00, step=0.50, format="%.2f")
-        selected_cat_name = st.selectbox("Category", options=list(category_options.keys()))
+        selected_cat_name = st.selectbox(
+            "Category",
+            options=[AUTO_DETECT_LABEL] + list(category_options.keys()),
+        )
         tx_date = st.date_input("Date", value=date.today())
         is_ml_predicted = st.checkbox("ML Predicted Category", value=False)
         submitted = st.form_submit_button("Add Transaction")
@@ -42,14 +46,18 @@ with st.sidebar:
             if not description.strip():
                 st.warning("Please enter a description.")
             else:
-                payload = {
+                payload: dict = {
                     "user_id": 1,
-                    "category_id": category_options[selected_cat_name],
                     "amount": float(amount),
                     "description": description.strip(),
                     "transaction_date": tx_date.isoformat(),
                     "is_ml_predicted": is_ml_predicted,
                 }
+                if selected_cat_name != AUTO_DETECT_LABEL:
+                    payload["category_id"] = category_options[selected_cat_name]
+                else:
+                    payload["is_ml_predicted"] = True
+
                 try:
                     resp = requests.post(f"{BACKEND_URL}/transactions", json=payload, timeout=5)
                     resp.raise_for_status()

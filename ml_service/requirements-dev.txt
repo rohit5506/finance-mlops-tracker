@@ -1,0 +1,4 @@
+-r requirements.txt
+pandas>=2.2.3
+psycopg2-binary>=2.9.10
+dvc>=3.50.0

@@ -108,3 +108,38 @@ def test_post_transaction_invalid_amount():
             },
         )
         assert resp.status_code == 422
+
+
+def test_post_transaction_ml_auto_detect():
+    created_row = {
+        "id": 99,
+        "user_id": 1,
+        "category_id": 4,
+        "amount": 28.50,
+        "description": "Thai bistro dinner",
+        "transaction_date": date(2026, 12, 1),
+        "is_ml_predicted": True,
+        "created_at": datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc),
+    }
+    ctx, cur = _mock_cursor_ctx(fetchone_value=created_row)
+    mock_ml_resp = MagicMock()
+    mock_ml_resp.json.return_value = {"category_id": 4, "confidence": 0.92}
+    mock_ml_resp.raise_for_status.return_value = None
+
+    payload = {
+        "user_id": 1,
+        "amount": 28.50,
+        "description": "Thai bistro dinner",
+        "transaction_date": "2026-12-01",
+    }
+    with patch("main.get_db_cursor", ctx), patch("main.httpx.post", return_value=mock_ml_resp) as mock_post:
+        resp = client.post("/transactions", json=payload)
+
+    assert resp.status_code == 201
+    body = resp.json()
+    assert body["category_id"] == 4
+    assert body["is_ml_predicted"] is True
+    mock_post.assert_called_once()
+    inserted_params = cur.execute.call_args[0][1]
+    assert inserted_params[1] == 4
+    assert inserted_params[5] is True

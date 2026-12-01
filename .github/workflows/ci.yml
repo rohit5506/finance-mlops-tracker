@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        service: [backend, frontend]
+        service: [backend, frontend, ml_service]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6

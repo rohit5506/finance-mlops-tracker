@@ -26,3 +26,8 @@ pgadmin_data/
 Thumbs.db
 .vscode/
 .idea/
+
+# ML data & DVC local remote
+ml_service/data/*.csv
+.dvc_remote/
+ml_service/reports/
