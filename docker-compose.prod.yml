@@ -1,0 +1,53 @@
+services:
+  # Disable Nginx in production in favor of Caddy with automatic HTTPS
+  nginx:
+    profiles: ["disabled"]
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: finance_caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN_NAME: ${DOMAIN_NAME}
+    volumes:
+      - ./caddy:/etc/caddy:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - finance_net
+
+  # Bind internal/admin services to localhost only in production
+  postgres:
+    ports: !override
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+
+  pgadmin:
+    ports: !override
+      - "127.0.0.1:${PGADMIN_PORT:-5050}:80"
+
+  mlflow:
+    ports: !override
+      - "127.0.0.1:5001:5000"
+
+  prefect-server:
+    ports: !override
+      - "127.0.0.1:4200:4200"
+
+  prometheus:
+    ports: !override
+      - "127.0.0.1:9090:9090"
+
+  grafana:
+    ports: !override
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  caddy_data:
+  caddy_config:

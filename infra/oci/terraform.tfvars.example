@@ -1,0 +1,4 @@
+# Copy this file to terraform.tfvars and fill in your compartment / tenancy OCID.
+compartment_ocid    = "ocid1.tenancy.oc1..replace_with_your_compartment_or_tenancy_ocid"
+ssh_public_key_path = "~/.ssh/id_rsa.pub"
+vm_display_name     = "finance-mlops-vm"

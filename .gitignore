@@ -31,3 +31,11 @@ Thumbs.db
 ml_service/data/*.csv
 .dvc_remote/
 ml_service/reports/
+
+# Terraform & Cloud Keys
+.terraform/
+*.tfstate
+*.tfstate.*
+*.pem
+*.tfvars
+!terraform.tfvars.example
