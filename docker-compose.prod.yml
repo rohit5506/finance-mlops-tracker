@@ -23,6 +23,15 @@ services:
     networks:
       - finance_net
 
+  backend:
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-rohit5506}/finance-mlops-tracker-backend:latest
+
+  frontend:
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-rohit5506}/finance-mlops-tracker-frontend:latest
+
+  ml_service:
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-rohit5506}/finance-mlops-tracker-ml_service:latest
+
   # Bind internal/admin services to localhost only in production
   postgres:
     ports: !override
