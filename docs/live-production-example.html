@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Production Walkthrough — Finance MLOps Tracker</title>
+  <style>
+    :root {
+      --bg: #090e1a;
+      --card: #131c2e;
+      --card-2: #1c2840;
+      --border: #2a3a58;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --pink: #f472b6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px 20px;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    header h1 { color: var(--blue); font-size: 1.9rem; margin-bottom: 8px; }
+    header p { color: var(--muted); }
+    .mode-bar { display: flex; justify-content: center; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
+    .btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn.primary { background: var(--blue); color: #090e1a; border-color: var(--blue); }
+    .btn:hover { border-color: var(--blue); }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .box {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      transition: all 0.35s ease;
+    }
+    .box.active {
+      border-color: var(--green);
+      box-shadow: 0 0 22px rgba(52, 211, 153, 0.3);
+      transform: translateY(-4px);
+    }
+    .box.done { border-color: var(--blue); }
+    .box .emoji { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+    .box .name { font-weight: 700; font-size: 0.95rem; }
+    .box .meta { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    .detail-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .detail-card h2 { color: var(--green); font-size: 1.15rem; margin-bottom: 8px; }
+    .payload {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .stat {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .stat small { color: var(--muted); display: block; }
+    .stat strong { color: var(--amber); font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Live Production Example Walkthrough</h1>
+      <p>See exactly what happens right now on <code>https://rohitproject2.duckdns.org</code> (OCI ARM64 VM <code>137.23.38.49</code>).</p>
+    </header>
+
+    <div class="mode-bar">
+      <button class="btn primary" onclick="startDemo('user')">▶ Example A: User Adds "Zomato lunch order"</button>
+      <button class="btn" onclick="startDemo('deploy')">▶ Example B: Developer Pushes Code to GitHub</button>
+    </div>
+
+    <div class="pipeline" id="pipeline"></div>
+
+    <div class="detail-card">
+      <h2 id="stepTitle">Click a button above to trace a live example</h2>
+      <p id="stepDesc" style="color:var(--muted);">Watch each component light up and inspect the exact request, SQL, or Docker action happening behind the scenes.</p>
+      <div class="payload" id="stepPayload">Waiting to start...</div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="stat"><small>Live App URL</small><strong>https://rohitproject2.duckdns.org</strong></div>
+      <div class="stat"><small>Cloud VM</small><strong>OCI ARM64 (2 OCPU / 12 GB)</strong></div>
+      <div class="stat"><small>Active Model</small><strong>expense-categorizer @champion</strong></div>
+      <div class="stat"><small>Public Ports</small><strong>80 &amp; 443 only (Admin on 127.0.0.1)</strong></div>
+    </div>
+  </div>
+
+  <script>
+    const demos = {
+      user: [
+        {
+          emoji: "🌐", name: "1. DuckDNS + Browser", meta: "https://rohitproject2.duckdns.org",
+          title: "User submits an expense in Streamlit",
+          desc: "The user types 'Zomato lunch order', enters $19.50, leaves Category as 'Auto-detect (ML)', and clicks Add Transaction.",
+          payload: `POST https://rohitproject2.duckdns.org/api/transactions\n{\n  "user_id": 1,\n  "amount": 19.50,\n  "description": "Zomato lunch order",\n  "transaction_date": "2026-12-02"\n}`
+        },
+        {
+          emoji: "🔒", name: "2. Caddy (:443)", meta: "Let's Encrypt TLS",
+          title: "Caddy verifies HTTPS and strips /api",
+          desc: "Caddy terminates TLS using its auto-renewed Let's Encrypt certificate, strips '/api' via handle_path, and proxies to backend:8000.",
+          payload: `caddy/Caddyfile:\nhandle_path /api/* {\n    reverse_proxy backend:8000\n}`
+        },
+        {
+          emoji: "🧑‍🍳", name: "3. FastAPI Backend", meta: "backend:8000",
+          title: "Backend detects missing category_id",
+          desc: "FastAPI validates amount > 0 with Pydantic, sees category_id is None, and asks the ML microservice to predict it.",
+          payload: `POST http://ml_service:8001/predict\n{"description": "Zomato lunch order"}`
+        },
+        {
+          emoji: "🧠", name: "4. ML Service (@champion)", meta: "ml_service:8001",
+          title: "AI classifies the expense & logs Prometheus metrics",
+          desc: "The loaded scikit-learn pipeline predicts category_id=4 (Dining Out) and increments ml_predictions_total{category_id='4'}.",
+          payload: `Response: {"category_id": 4, "confidence": 0.94}\nPrometheus: ml_predictions_total{category_id="4"} +1`
+        },
+        {
+          emoji: "🗄️", name: "5. PostgreSQL + UI", meta: "127.0.0.1:5432",
+          title: "Row saved & dashboard updates",
+          desc: "PostgreSQL saves id=10007 with is_ml_predicted=TRUE. Streamlit refreshes the bar chart and Recent Transactions table.",
+          payload: `INSERT INTO transactions (...) VALUES (1, 4, 19.50, 'Zomato lunch order', '2026-12-02', TRUE);\n-> 201 Created`
+        }
+      ],
+      deploy: [
+        {
+          emoji: "💻", name: "1. Git Push", meta: "main branch",
+          title: "Developer pushes a change to GitHub",
+          desc: "Pushing to main automatically triggers .github/workflows/ci.yml.",
+          payload: `git push origin main\n-> Triggers CI/CD & DevSecOps Pipeline`
+        },
+        {
+          emoji: "🧪", name: "2. Pytest Job", meta: "ubuntu-latest",
+          title: "Unit tests verify API logic",
+          desc: "5 FastAPI TestClient tests run with mocked DB & ML calls (including validation for amount <= 0).",
+          payload: `pytest backend/tests -v\n-> 5 passed in 1.35s`
+        },
+        {
+          emoji: "🛡️", name: "3. Build + Trivy", meta: "3 services",
+          title: "Images built & scanned for CVEs",
+          desc: "QEMU + Buildx builds backend, frontend, and ml_service; Trivy blocks any CRITICAL or HIGH library vulnerabilities.",
+          payload: `aquasecurity/trivy-action@v0.36.0\nseverity: "CRITICAL,HIGH" | exit-code: "1" -> PASSED`
+        },
+        {
+          emoji: "📦", name: "4. GHCR Multi-Arch", meta: "amd64 + arm64",
+          title: "Multi-arch images published to GHCR",
+          desc: "Images are pushed to ghcr.io/rohit5506/finance-mlops-tracker-<service>:latest for both x86 laptops and ARM64 cloud servers.",
+          payload: `platforms: linux/amd64,linux/arm64\n-> ghcr.io/rohit5506/finance-mlops-tracker-{backend,frontend,ml_service}:latest`
+        },
+        {
+          emoji: "☁️", name: "5. OCI SSH Deploy", meta: "137.23.38.49",
+          title: "Zero-effort live server update",
+          desc: "GitHub Actions SSHes into the OCI VM, pulls the ARM64 images, restarts containers, and prunes old images.",
+          payload: `docker compose -f docker-compose.yml -f docker-compose.prod.yml pull\ndocker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --remove-orphans\ndocker image prune -f`
+        }
+      ]
+    };
+
+    let timer = null;
+    function startDemo(key) {
+      if (timer) clearInterval(timer);
+      const steps = demos[key];
+      const pipe = document.getElementById("pipeline");
+      pipe.innerHTML = steps.map((s, i) => `
+        <div class="box" id="dbox-${i}">
+          <span class="emoji">${s.emoji}</span>
+          <div class="name">${s.name}</div>
+          <div class="meta">${s.meta}</div>
+        </div>
+      `).join("");
+
+      let idx = 0;
+      function show() {
+        if (idx > 0) {
+          document.getElementById(`dbox-${idx - 1}`).classList.remove("active");
+          document.getElementById(`dbox-${idx - 1}`).classList.add("done");
+        }
+        if (idx >= steps.length) {
+          clearInterval(timer);
+          return;
+        }
+        const cur = steps[idx];
+        document.getElementById(`dbox-${idx}`).classList.add("active");
+        document.getElementById("stepTitle").textContent = cur.title;
+        document.getElementById("stepDesc").textContent = cur.desc;
+        document.getElementById("stepPayload").textContent = cur.payload;
+        idx++;
+      }
+      show();
+      timer = setInterval(show, 2300);
+    }
+
+    startDemo('user');
+  </script>
+</body>
+</html>

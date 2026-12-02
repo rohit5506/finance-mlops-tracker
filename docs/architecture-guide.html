@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Finance MLOps Tracker — Beginner's Visual Guide</title>
+  <title>Finance MLOps Tracker — Complete Visual Architecture Guide</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -17,7 +17,6 @@
       --purple: #a78bfa;
       --amber: #fbbf24;
       --pink: #f472b6;
-      --red: #f87171;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -27,7 +26,7 @@
       line-height: 1.6;
       padding: 24px;
     }
-    .container { max-width: 1120px; margin: 0 auto; }
+    .container { max-width: 1140px; margin: 0 auto; }
     header {
       text-align: center;
       padding: 28px 20px;
@@ -37,7 +36,7 @@
       margin-bottom: 24px;
     }
     header h1 { font-size: 2rem; margin-bottom: 8px; color: var(--blue); }
-    header p { color: var(--muted); max-width: 720px; margin: 0 auto; }
+    header p { color: var(--muted); max-width: 780px; margin: 0 auto; }
     .tabs {
       display: flex;
       gap: 10px;
@@ -71,7 +70,7 @@
     .card h2 { font-size: 1.25rem; margin-bottom: 10px; color: var(--blue); }
     .analogy-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
       gap: 14px;
       margin-top: 14px;
     }
@@ -81,7 +80,6 @@
       border-radius: 12px;
       padding: 14px;
       transition: transform 0.2s, border-color 0.2s;
-      cursor: pointer;
     }
     .analogy-item:hover { transform: translateY(-3px); border-color: var(--blue); }
     .badge {
@@ -97,8 +95,8 @@
     .b-green { background: rgba(52,211,153,0.15); color: var(--green); }
     .b-purple { background: rgba(167,139,250,0.15); color: var(--purple); }
     .b-amber { background: rgba(251,191,36,0.15); color: var(--amber); }
+    .b-pink { background: rgba(244,114,182,0.15); color: var(--pink); }
 
-    /* Animated Flow Canvas */
     .flow-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
     .flow-btn {
       background: var(--surface-2);
@@ -116,8 +114,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 24px;
-      min-height: 290px;
-      overflow: hidden;
+      min-height: 280px;
     }
     .nodes-row {
       display: flex;
@@ -135,7 +132,6 @@
       padding: 14px 10px;
       text-align: center;
       transition: all 0.35s ease;
-      position: relative;
     }
     .node.active {
       border-color: var(--green);
@@ -168,18 +164,13 @@
       min-height: 76px;
     }
 
-    /* Block-by-block detail */
-    .block-layout {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 18px;
-    }
+    .block-layout { display: grid; grid-template-columns: 300px 1fr; gap: 18px; }
     @media (max-width: 768px) { .block-layout { grid-template-columns: 1fr; } }
     .block-list { display: flex; flex-direction: column; gap: 8px; }
     .block-item {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 10px;
       cursor: pointer;
       text-align: left;
@@ -219,8 +210,8 @@
 <body>
   <div class="container">
     <header>
-      <h1>Finance MLOps Tracker — Visual Guide</h1>
-      <p>No Python, SQL, or DevOps background? Start here. Every building block of this project is explained with plain-English analogies and interactive animations.</p>
+      <h1>Finance MLOps Tracker — Complete Visual Guide</h1>
+      <p>From zero background to full cloud MLOps: understand every component running live at <code>https://rohitproject2.duckdns.org</code> on Oracle Cloud ARM64.</p>
     </header>
 
     <div class="tabs">
@@ -230,65 +221,66 @@
       <button class="tab-btn" onclick="showTab('glossary', this)">4. Plain-English Glossary</button>
     </div>
 
-    <!-- TAB 1: BIG PICTURE -->
+    <!-- TAB 1 -->
     <div id="bigpicture" class="panel active">
       <div class="card">
-        <h2>Think of This App Like a Smart Restaurant</h2>
-        <p style="color:var(--muted);">Instead of 10 scary technical names, imagine how a modern restaurant runs. Each container in <code>docker-compose.yml</code> has one clear job:</p>
+        <h2>Think of This Cloud Platform Like a Smart Restaurant</h2>
+        <p style="color:var(--muted);">Each container and cloud tool has one simple, focused job:</p>
         <div class="analogy-grid">
           <div class="analogy-item">
-            <span class="badge b-blue">Nginx (:8080)</span>
-            <h3>🚪 The Front-Door Host</h3>
-            <p style="color:var(--muted);font-size:0.9rem;">Greets every visitor on port 8080. Sends people looking for screens to the Dining Room (UI) and data requests to the Kitchen (Backend).</p>
+            <span class="badge b-pink">Terraform + OCI ARM64</span>
+            <h3>🏗️ The Building & Land</h3>
+            <p style="color:var(--muted);font-size:0.9rem;">Terraform builds the cloud network (VCN) and Always Free 2-OCPU / 12GB ARM64 server (<code>137.23.38.49</code>) automatically from code.</p>
+          </div>
+          <div class="analogy-item">
+            <span class="badge b-green">Caddy (:80 / :443)</span>
+            <h3>🔒 The Armored Front Door</h3>
+            <p style="color:var(--muted);font-size:0.9rem;">Replaces Nginx in production, gets a free Let's Encrypt HTTPS padlock for <code>rohitproject2.duckdns.org</code>, and hides internal ports.</p>
           </div>
           <div class="analogy-item">
             <span class="badge b-blue">Streamlit (:8501)</span>
             <h3>🍽️ The Dining Room (UI)</h3>
-            <p style="color:var(--muted);font-size:0.9rem;">The web page you see: charts of your spending, a table of recent purchases, and a form to add a new expense.</p>
+            <p style="color:var(--muted);font-size:0.9rem;">The web dashboard with spending charts, transaction table, and the <strong>Auto-detect (ML)</strong> form.</p>
           </div>
           <div class="analogy-item">
             <span class="badge b-blue">FastAPI Backend (:8000)</span>
             <h3>🧑‍🍳 The Head Chef</h3>
-            <p style="color:var(--muted);font-size:0.9rem;">Receives orders, validates that amounts are positive, saves/reads from the Filing Cabinet, and asks the Smart Sorter when a category is missing.</p>
+            <p style="color:var(--muted);font-size:0.9rem;">Validates requests, runs SQL queries, serves Swagger docs at <code>/api/docs</code>, and asks the Smart Sorter when a category is omitted.</p>
           </div>
           <div class="analogy-item">
             <span class="badge b-blue">PostgreSQL (:5432)</span>
             <h3>🗄️ The Filing Cabinet (SQL)</h3>
-            <p style="color:var(--muted);font-size:0.9rem;">Stores users, categories, and 10,000+ transactions neatly in tables with an index so searches take less than 1 millisecond.</p>
+            <p style="color:var(--muted);font-size:0.9rem;">Stores 10,000+ transactions with strict rules (<code>amount &gt; 0</code>) and a fast composite index (<code>0.34 ms</code>).</p>
           </div>
           <div class="analogy-item">
             <span class="badge b-purple">ML Service (:8001)</span>
             <h3>🧠 The Smart Sorter (AI)</h3>
-            <p style="color:var(--muted);font-size:0.9rem;">Reads text like <em>"Zomato lunch order"</em> and predicts it belongs to <strong>Dining Out</strong> with a confidence score.</p>
+            <p style="color:var(--muted);font-size:0.9rem;">Loads the <code>@champion</code> model from MLflow and predicts categories like <em>"Zomato lunch order"</em> → <strong>Dining Out</strong>.</p>
           </div>
           <div class="analogy-item">
-            <span class="badge b-purple">MLflow (:5001)</span>
-            <h3>🏆 The Trophy Room</h3>
-            <p style="color:var(--muted);font-size:0.9rem;">Records every AI training experiment's accuracy and keeps the best model tagged as <code>@champion</code>.</p>
+            <span class="badge b-purple">MLflow + Prefect + Evidently</span>
+            <h3>🏆 Trophy Room &amp; Manager</h3>
+            <p style="color:var(--muted);font-size:0.9rem;">Prefect checks data drift with Evidently, trains a Challenger, promotes to <code>@champion</code> in MLflow only if better, and hot-reloads the AI.</p>
           </div>
           <div class="analogy-item">
-            <span class="badge b-purple">Prefect (:4200)</span>
-            <h3>📋 The Operations Manager</h3>
-            <p style="color:var(--muted);font-size:0.9rem;">Runs a 4-step checklist: export fresh data → check if data changed (Evidently) → train a challenger → promote only if it beats the champion.</p>
-          </div>
-          <div class="analogy-item">
-            <span class="badge b-amber">Prometheus + Grafana</span>
-            <h3>📊 Security Cameras & TV</h3>
-            <p style="color:var(--muted);font-size:0.9rem;">Prometheus checks health & counts predictions every 15 seconds (:9090). Grafana turns those numbers into live graphs (:3000).</p>
+            <span class="badge b-pink">GitHub Actions + Trivy</span>
+            <h3>🚚 Automated Delivery &amp; Inspector</h3>
+            <p style="color:var(--muted);font-size:0.9rem;">Runs pytest, builds multi-arch (<code>amd64 + arm64</code>) images, scans CVEs with Trivy, pushes to GHCR, and SSH-deploys to OCI.</p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- TAB 2: ANIMATED FLOWS -->
+    <!-- TAB 2 -->
     <div id="flows" class="panel">
       <div class="card">
-        <h2>Watch Data Move Step-by-Step</h2>
-        <p style="color:var(--muted);margin-bottom:14px;">Click a scenario below to animate how the pieces talk to each other:</p>
+        <h2>Watch Data &amp; Deployments Move Step-by-Step</h2>
+        <p style="color:var(--muted);margin-bottom:14px;">Pick any workflow to animate how the components work together:</p>
         <div class="flow-controls">
-          <button class="flow-btn" onclick="runFlow('predict')">▶ 1. User Adds "Zomato lunch order" (Auto-ML)</button>
-          <button class="flow-btn" onclick="runFlow('ct')">▶ 2. Prefect Continuous Training & Hot-Reload</button>
-          <button class="flow-btn" onclick="runFlow('cicd')">▶ 3. GitHub Push → Trivy Security Gate</button>
+          <button class="flow-btn" onclick="runFlow('predict')">▶ 1. Live HTTPS Auto-ML Prediction</button>
+          <button class="flow-btn" onclick="runFlow('ct')">▶ 2. Prefect CT &amp; Hot-Reload</button>
+          <button class="flow-btn" onclick="runFlow('cicd')">▶ 3. Multi-Arch CI + Trivy + SSH CD</button>
+          <button class="flow-btn" onclick="runFlow('iac')">▶ 4. Terraform Cloud Provisioning</button>
         </div>
 
         <div class="stage">
@@ -299,7 +291,7 @@
       </div>
     </div>
 
-    <!-- TAB 3: BLOCK BY BLOCK -->
+    <!-- TAB 3 -->
     <div id="blocks" class="panel">
       <div class="block-layout">
         <div class="block-list" id="blockList"></div>
@@ -307,19 +299,19 @@
       </div>
     </div>
 
-    <!-- TAB 4: GLOSSARY -->
+    <!-- TAB 4 -->
     <div id="glossary" class="panel">
       <div class="card">
         <h2>Plain-English Glossary</h2>
         <div class="glossary-grid" style="margin-top:14px;">
-          <div class="glossary-card"><strong>Python</strong>A readable programming language used here to write the API, dashboard, and AI training scripts.</div>
-          <div class="glossary-card"><strong>SQL (PostgreSQL)</strong>The language used to store and search structured rows & columns (like an ultra-fast, strict Excel database).</div>
-          <div class="glossary-card"><strong>Docker & Container</strong>A lightweight sealed box that packages code + exact Python version so it runs identically on any laptop or cloud server.</div>
-          <div class="glossary-card"><strong>Port (e.g. :8080)</strong>A numbered door on your computer. Different apps listen on different doors so they don't collide.</div>
-          <div class="glossary-card"><strong>API (REST / JSON)</strong>A menu of URLs (like <code>/transactions</code>) that programs use to send and receive structured data.</div>
-          <div class="glossary-card"><strong>Data Drift (Evidently)</strong>When real-world spending patterns change compared to what the AI originally learned from.</div>
-          <div class="glossary-card"><strong>CI/CD & Trivy</strong>An automated robot on GitHub that tests your code and scans Docker images for known security bugs before publishing.</div>
-          <div class="glossary-card"><strong>Hot-Reload (POST /reload)</strong>Swapping in a smarter AI brain while the service stays online with zero downtime.</div>
+          <div class="glossary-card"><strong>DuckDNS + Caddy HTTPS</strong>DuckDNS maps a friendly name (<code>rohitproject2.duckdns.org</code>) to our server IP; Caddy automatically gets a free SSL padlock from Let's Encrypt.</div>
+          <div class="glossary-card"><strong>Terraform (IaC)</strong>Writing cloud infrastructure (network, firewall, VM) as versioned text files instead of clicking around a web console.</div>
+          <div class="glossary-card"><strong>ARM64 (aarch64)</strong>Energy-efficient server processor architecture used by Oracle Cloud's Always Free Ampere A1 VMs.</div>
+          <div class="glossary-card"><strong>SSH Tunnel</strong>An encrypted pipe that lets your laptop view admin tools (Grafana/MLflow/Prefect) bound to <code>127.0.0.1</code> without exposing them to hackers.</div>
+          <div class="glossary-card"><strong>SQL &amp; Composite Index</strong>A structured database table with an alphabetical shortcut on <code>(user_id, transaction_date)</code> for sub-millisecond searches.</div>
+          <div class="glossary-card"><strong>Data Drift (Evidently)</strong>Checking if recent real-world spending looks statistically different from the training data.</div>
+          <div class="glossary-card"><strong>Trivy Security Gate</strong>A scanner that checks Docker images for known vulnerabilities before allowing deployment.</div>
+          <div class="glossary-card"><strong>Hot-Reload (POST /reload)</strong>Updating the live AI model in memory with zero downtime.</div>
         </div>
       </div>
     </div>
@@ -336,50 +328,66 @@
     const flows = {
       predict: {
         nodes: [
-          { icon: "🧑", title: "Browser", sub: "localhost:8080" },
-          { icon: "🚪", title: "Nginx", sub: "Reverse Proxy" },
-          { icon: "🧑‍🍳", title: "Backend API", sub: "FastAPI :8000" },
-          { icon: "🧠", title: "ML Service", sub: "FastAPI :8001" },
-          { icon: "🗄️", title: "PostgreSQL", sub: "finance_db" }
+          { icon: "🌐", title: "HTTPS Browser", sub: "rohitproject2.duckdns.org" },
+          { icon: "🔒", title: "Caddy (:443)", sub: "Auto-TLS Proxy" },
+          { icon: "🧑‍🍳", title: "Backend API", sub: "FastAPI --root-path /api" },
+          { icon: "🧠", title: "ML Service", sub: "models:/@champion" },
+          { icon: "🗄️", title: "PostgreSQL", sub: "127.0.0.1:5432" }
         ],
         steps: [
-          "1. You type 'Zomato lunch order' ($18.50) in Streamlit and pick 'Auto-detect (ML)'.",
-          "2. Nginx (:8080) receives the request and forwards /api/transactions to the Backend.",
-          "3. Backend sees category_id is empty, so it asks ML Service: 'What category is Zomato lunch order?'",
-          "4. ML Service runs the @champion AI model and replies: category_id = 4 (Dining Out), confidence = 94%.",
-          "5. Backend saves the row in PostgreSQL with is_ml_predicted = TRUE and updates the chart!"
+          "1. You open https://rohitproject2.duckdns.org and submit 'Zomato lunch order' ($19.50) with Auto-detect (ML).",
+          "2. Caddy (:443) terminates Let's Encrypt HTTPS, strips /api, and forwards to FastAPI Backend.",
+          "3. Backend sees category_id is omitted, so it calls http://ml_service:8001/predict.",
+          "4. ML Service runs the @champion TF-IDF + LogisticRegression model and predicts Dining Out (category_id=4).",
+          "5. Backend saves the row in PostgreSQL with is_ml_predicted = TRUE and updates the Streamlit dashboard!"
         ]
       },
       ct: {
         nodes: [
-          { icon: "🗄️", title: "PostgreSQL", sub: "Human-verified rows" },
+          { icon: "🗄️", title: "PostgreSQL", sub: "is_ml_predicted=FALSE" },
           { icon: "🔍", title: "Evidently AI", sub: "Drift Check" },
           { icon: "🏋️", title: "Train Challenger", sub: "scikit-learn" },
           { icon: "🏆", title: "MLflow", sub: "@champion Gate" },
-          { icon: "🧠", title: "ML Service", sub: "POST /reload" }
+          { icon: "⚡", title: "ML Service", sub: "POST /reload" }
         ],
         steps: [
           "1. Prefect exports only human-verified rows (is_ml_predicted = FALSE) from PostgreSQL.",
-          "2. Evidently AI compares old vs. new data distributions and saves an interactive HTML report.",
-          "3. If drift is found (or force_retrain=True), a new Challenger model is trained and scored.",
-          "4. MLflow compares Challenger's f1_weighted score against the current @champion. Only a strictly better model wins!",
-          "5. When promoted, Prefect calls POST /reload on ML Service so the new brain goes live with zero downtime."
+          "2. Evidently AI compares fresh data against the DVC reference CSV and saves drift_report.html.",
+          "3. If drift is detected (or force_retrain=True), a Challenger pipeline is trained and scored.",
+          "4. MLflow promotes Challenger to @champion ONLY if its f1_weighted beats the existing champion.",
+          "5. On promotion, Prefect calls POST /reload on ml_service so the new model goes live with zero downtime."
         ]
       },
       cicd: {
         nodes: [
           { icon: "💻", title: "git push", sub: "main branch" },
           { icon: "🧪", title: "Pytest", sub: "5 Unit Tests" },
-          { icon: "📦", title: "Docker Build", sub: "3 Services" },
-          { icon: "🛡️", title: "Trivy Scan", sub: "CVE Gate" },
-          { icon: "🚀", title: "GHCR", sub: "Published Images" }
+          { icon: "🛡️", title: "QEMU + Trivy", sub: "amd64/arm64 Scan" },
+          { icon: "📦", title: "GHCR", sub: "Multi-Arch Images" },
+          { icon: "☁️", title: "OCI SSH CD", sub: "docker compose up -d" }
         ],
         steps: [
-          "1. You push code to GitHub's main branch, triggering .github/workflows/ci.yml.",
-          "2. Job 1 runs pytest with mocked DB & ML calls to verify all API endpoints pass.",
-          "3. Job 2 builds backend, frontend, and ml_service Docker images in parallel.",
-          "4. Aqua Trivy scans each image for CRITICAL/HIGH security vulnerabilities before allowing release.",
-          "5. Once all scans pass, GitHub Actions pushes tagged images (:latest and commit SHA) to ghcr.io."
+          "1. Pushing to main triggers .github/workflows/ci.yml.",
+          "2. Job 1 runs pytest with mocked DB & ML responses to verify API correctness.",
+          "3. Job 2 builds images and scans them with Trivy (failing on CRITICAL/HIGH CVEs).",
+          "4. Passing images are built for both linux/amd64 and linux/arm64 via QEMU and pushed to ghcr.io.",
+          "5. Job 3 (deploy) SSHes into the OCI VM (137.23.38.49), pulls the new ARM64 images, restarts containers, and prunes old layers."
+        ]
+      },
+      iac: {
+        nodes: [
+          { icon: "📝", title: "infra/oci/*.tf", sub: "Terraform Code" },
+          { icon: "🌐", title: "OCI VCN", sub: "10.0.0.0/16 + IGW" },
+          { icon: "🧱", title: "Firewall", sub: "Ports 22, 80, 443" },
+          { icon: "🖥️", title: "ARM64 VM", sub: "2 OCPU / 12GB RAM" },
+          { icon: "🐳", title: "cloud-init", sub: "Docker + iptables" }
+        ],
+        steps: [
+          "1. Terraform reads ~/.oci/config and authenticates to Oracle Cloud (ap-mumbai-1).",
+          "2. network.tf creates a Virtual Cloud Network, Internet Gateway, Route Table, and Public Subnet.",
+          "3. Security List allows only SSH (22), HTTP (80), and HTTPS (443) from the internet.",
+          "4. compute.tf provisions an Always Free VM.Standard.A1.Flex Ubuntu 24.04 aarch64 instance.",
+          "5. On first boot, cloud-init.yaml installs Docker + Compose v2 and opens ports 80/443 in iptables."
         ]
       }
     };
@@ -417,40 +425,40 @@
 
     const blocks = [
       {
-        name: "1. SQL & PostgreSQL (db/init.sql)",
-        what: "A relational database that stores users, categories, and transactions in strict tables.",
-        why: "Prevents bad data (e.g., CHECK (amount > 0)) and uses a composite index on (user_id, transaction_date) so 10,000+ rows query in <1 ms.",
-        code: `CREATE TABLE transactions (\n  id SERIAL PRIMARY KEY,\n  amount NUMERIC(12,2) NOT NULL CHECK (amount > 0),\n  is_ml_predicted BOOLEAN NOT NULL DEFAULT FALSE\n);`
+        name: "1. Terraform OCI IaC (infra/oci/)",
+        what: "Infrastructure-as-Code that provisions the OCI VCN, Security List, Subnet, and Always Free ARM64 VM.",
+        why: "Reproducible cloud setup in one command without manual console clicking, while keeping state/keys gitignored.",
+        code: `resource "oci_core_instance" "vm" {\n  shape = "VM.Standard.A1.Flex"\n  shape_config { ocpus = 2; memory_in_gbs = 12 }\n}`
       },
       {
-        name: "2. FastAPI Backend (backend/main.py)",
-        what: "Python web API that handles /transactions, /analytics/summary, and /health.",
-        why: "Acts as the single gatekeeper to PostgreSQL and calls ml_service whenever category_id is omitted.",
-        code: `@app.post("/transactions", status_code=201)\ndef create_transaction(payload: TransactionCreate):\n    if category_id is None:\n        category_id = predict_category_from_ml(description)\n        is_ml_predicted = True`
+        name: "2. Caddy Auto-HTTPS (caddy/Caddyfile)",
+        what: "Production reverse proxy that provisions Let's Encrypt TLS certificates automatically.",
+        why: "Serves https://rohitproject2.duckdns.org cleanly while stripping /api/* for FastAPI and proxying WebSockets for Streamlit.",
+        code: `{$DOMAIN_NAME} {\n  handle_path /api/* { reverse_proxy backend:8000 }\n  handle { reverse_proxy frontend:8501 }\n}`
       },
       {
-        name: "3. Nginx Reverse Proxy (nginx/nginx.conf)",
-        what: "Single entry door on port 8080 that routes / to Streamlit and /api/ to FastAPI.",
-        why: "Hides internal containers from the public host and supports WebSockets needed by Streamlit.",
-        code: `location /api/ {\n    proxy_pass http://backend:8000/;\n}\nlocation / {\n    proxy_pass http://frontend:8501;\n}`
+        name: "3. Production Hardening (docker-compose.prod.yml)",
+        what: "Compose override that disables Nginx, enables Caddy, and overrides admin ports to 127.0.0.1.",
+        why: "Ensures Postgres, pgAdmin, MLflow, Prefect, Prometheus, and Grafana are unreachable from the public internet.",
+        code: `postgres:\n  ports: !override\n    - "127.0.0.1:\${POSTGRES_PORT:-5432}:5432"`
       },
       {
-        name: "4. DVC + MLflow (ml_service/train.py)",
-        what: "DVC tracks datasets via lightweight .dvc pointers; MLflow logs metrics and registers models.",
-        why: "Git stays fast (no huge CSVs), and every model version is reproducible with a @champion alias.",
-        code: `client.set_registered_model_alias(\n    name="expense-categorizer",\n    alias="champion",\n    version=model_info.registered_model_version\n)`
+        name: "4. SQL & PostgreSQL (db/init.sql)",
+        what: "Normalized schema (users, categories, transactions) with CHECK (amount > 0) and composite index.",
+        why: "Guarantees data integrity and sub-millisecond per-user date queries.",
+        code: `CREATE INDEX idx_transactions_user_date\n  ON transactions (user_id, transaction_date);`
       },
       {
-        name: "5. Evidently + Prefect CT (ct_pipeline.py)",
-        what: "Automated workflow: export verified data -> check drift -> train challenger -> promote & reload.",
-        why: "Prevents stale AI models in production while protecting against deploying a worse model.",
-        code: `if drift_detected or force_retrain:\n    challenger = train_challenger(fresh_csv)\n    evaluate_and_promote(challenger)`
+        name: "5. FastAPI + ML Service (backend/ & ml_service/)",
+        what: "Backend CRUD API (--root-path /api) + ML categorizer serving models:/expense-categorizer@champion.",
+        why: "Decouples web business logic from ML model inference and enables zero-downtime POST /reload.",
+        code: `if category_id is None:\n  category_id = predict_category_from_ml(description)\n  is_ml_predicted = True`
       },
       {
-        name: "6. Prometheus + Grafana (monitoring/)",
-        what: "Prometheus scrapes /metrics every 15s; Grafana visualizes latency and prediction counts.",
-        why: "Lets you spot API slowdowns (P95 latency) or skewed ML predictions in real time.",
-        code: `ML_PREDICTIONS_TOTAL = Counter(\n    "ml_predictions_total",\n    "Total ML predictions",\n    ["category_id"]\n)`
+        name: "6. Multi-Arch CI/CD (.github/workflows/ci.yml)",
+        what: "Pytest -> QEMU/Buildx (amd64+arm64) -> Trivy CVE gate -> GHCR -> SSH deploy to OCI VM.",
+        why: "Every push to main is automatically tested, security-scanned, and deployed to production.",
+        code: `platforms: linux/amd64,linux/arm64\npush: true`
       }
     ];
 
